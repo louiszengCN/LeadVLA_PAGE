@@ -1,4 +1,3 @@
-// Media and interaction examples.
 window.LEADVLA_CONTENT = {
   media: {
     baselineComparison: { src: 'media/baseline-comparison.mp4', poster: 'assets/images/baseline-comparison.webp', aspectRatio: '8 / 3', title: 'Closed-loop rollout comparison of LeadVLA and representative robot-leading policies' },

@@ -30,7 +30,7 @@
   try {
     const response = await fetch('media/available.json', { cache: 'no-store' });
     if (response.ok) available = (await response.json()).files;
-  } catch { /* Keep placeholders if the optional media manifest is unavailable. */ }
+  } catch {  }
 
   document.querySelectorAll('[data-media-slot]').forEach(slot => {
     const item = content.media[slot.dataset.mediaSlot];
@@ -186,8 +186,6 @@
       try {
         await player.play();
       } catch {
-        // A rejected autoplay attempt leaves an explicit, keyboard-accessible play button.
-        // Keep narration audible: never fall back to muted autoplay.
       }
       syncPlayButton();
     };
@@ -206,7 +204,6 @@
 
   const teaser = document.querySelector('#teaser video');
   if (teaser && content.media.teaser.autoplay) {
-    // Request audible autoplay, but respect browser policy and the viewer's later choices.
     teaser.autoplay = true;
     void playButtons.get(teaser).startPlayback();
   }
